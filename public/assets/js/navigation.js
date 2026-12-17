@@ -10,6 +10,11 @@
     if (items.some(function (item) { return !item; })) return;
     items[2].querySelector('a').textContent = 'Churches';
     items.forEach(function (item) { menu.appendChild(item); });
+    var cohorts = Array.from(menu.children).find(function (item) {
+      var link = item.querySelector('a');
+      return link && link.getAttribute('href') === '/cohorts';
+    });
+    if (cohorts) items[1].insertAdjacentElement('afterend', cohorts);
   });
 })();
 

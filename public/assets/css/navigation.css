@@ -36,3 +36,6 @@ section.hero .tgp-home-church-cta{max-width:100%;white-space:normal;text-align:c
 
 /* Keep navigation gutters consistent without changing page-content gutters. */
 @media(max-width:480px){header .nav{--pad:32px}}
+
+/* Keep two-word menu links on one line once the six-link menu fits. */
+@media(min-width:1025px){header .nav > ul a{white-space:nowrap}}
