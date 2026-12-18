@@ -11,8 +11,13 @@
       'Experience the Grand Plan in one of our cohorts beginning January 20 and February 23.'
     ],
     button: { text: 'Learn More and Sign Up', href: '/cohorts' },
-    secondary: { text: 'Questions? Schedule a Conversation', href: '/contact' }
+    secondary: { text: 'Questions? Schedule a Conversation', href: '/contact' },
+    // Pages where the pop-up never shows (paths without .html or trailing slash).
+    excludePaths: ['/cohorts']
   };
+
+  var path = window.location.pathname.replace(/\.html$/, '').replace(/\/+$/, '') || '/';
+  if (POPUP.excludePaths.indexOf(path) !== -1) return;
 
   function wasDismissed() {
     try { return window.localStorage.getItem(POPUP.storageKey) === '1'; }
